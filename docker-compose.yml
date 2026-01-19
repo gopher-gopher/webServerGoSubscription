@@ -1,0 +1,41 @@
+services:
+  app_handler:
+    image: alpine:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: app_handler
+    restart: always
+    ports:
+      - "${PORT}:${PORT}"
+    volumes:
+      - .env:/app_handler/.env
+      - ./logs:/app_handler/logs
+      - ./migrations:/app_handler/migrations
+    command: ["./app_handler"]
+    environment:
+      - POSTGRES_DB=${DB_DATABASE}
+      - POSTGRES_USER=${DB_USERNAME}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_HOST=${DB_HOST}
+      - POSTGRES_PORT=${DB_PORT}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: app_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    #      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5

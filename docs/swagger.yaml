@@ -1,0 +1,230 @@
+definitions:
+  http_server.ResponseString:
+    properties:
+      has_errors:
+        example: false
+        type: boolean
+      links:
+        type: string
+      result:
+        example: ok
+        type: string
+    type: object
+  http_server.SumResponse:
+    properties:
+      total_price:
+        description: Общая стоимость подписок
+        example: 1000
+        type: number
+    type: object
+  models.Subscription:
+    properties:
+      id:
+        description: Уникальный идентификатор подписки
+        example: 1
+        type: integer
+      price:
+        description: Стоимость подписки
+        example: 10
+        type: number
+      service_name:
+        description: Название сервиса
+        example: Netflix
+        type: string
+      start_date:
+        description: Дата начала подписки
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      user_id:
+        description: UUID пользователя
+        example: 550e8400-e29b-41d4-a716-446655440000
+        type: string
+    type: object
+info:
+  contact: {}
+paths:
+  /add/:
+    post:
+      consumes:
+      - application/json
+      description: Добавляет новую подписку в систему
+      parameters:
+      - description: Данные подписки
+        in: body
+        name: subscription
+        required: true
+        schema:
+          $ref: '#/definitions/models.Subscription'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Подписка успешно создана
+          schema:
+            $ref: '#/definitions/http_server.ResponseString'
+        "400":
+          description: Ошибка валидации данных
+          schema:
+            $ref: '#/definitions/http_server.ResponseString'
+        "500":
+          description: Внутренняя ошибка сервера
+          schema:
+            $ref: '#/definitions/http_server.ResponseString'
+      summary: Создать подписку
+      tags:
+      - subscriptions
+  /delete/:
+    delete:
+      consumes:
+      - application/json
+      description: Удаляет подписку по указанному ID
+      parameters:
+      - description: ID подписки
+        in: query
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: Подписка успешно удалена
+        "400":
+          description: Неверный формат ID
+          schema:
+            $ref: '#/definitions/http_server.ResponseString'
+        "404":
+          description: Подписка не найдена
+          schema:
+            $ref: '#/definitions/http_server.ResponseString'
+        "500":
+          description: Внутренняя ошибка сервера
+          schema:
+            $ref: '#/definitions/http_server.ResponseString'
+      summary: Удалить подписку
+      tags:
+      - subscriptions
+  /get/:
+    get:
+      consumes:
+      - application/json
+      description: Возвращает информацию о подписке по указанному ID
+      parameters:
+      - description: ID подписки
+        in: query
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Информация о подписке
+          schema:
+            $ref: '#/definitions/models.Subscription'
+        "400":
+          description: Неверный формат ID
+          schema:
+            $ref: '#/definitions/http_server.ResponseString'
+        "404":
+          description: Подписка не найдена
+          schema:
+            $ref: '#/definitions/http_server.ResponseString'
+        "500":
+          description: Внутренняя ошибка сервера
+          schema:
+            $ref: '#/definitions/http_server.ResponseString'
+      summary: Получить подписку
+      tags:
+      - subscriptions
+  /health/:
+    get:
+      consumes:
+      - application/json
+      description: Возвращает статус работы сервера
+      produces:
+      - text/plain
+      responses:
+        "200":
+          description: ok
+          schema:
+            type: string
+      summary: Проверка здоровья сервера
+      tags:
+      - health
+  /sum/:
+    get:
+      consumes:
+      - application/json
+      description: Возвращает общую стоимость подписок пользователя за указанный период
+        и сервис
+      parameters:
+      - description: UUID пользователя
+        example: 550e8400-e29b-41d4-a716-446655440000
+        in: query
+        name: user_id
+        required: true
+        type: string
+      - description: Название сервиса (опционально)
+        example: Netflix
+        in: query
+        name: service_name
+        type: string
+      - description: Дата начала периода в формате YYYY-MM-DD (опционально)
+        example: "2024-01-01"
+        in: query
+        name: start_date
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Общая стоимость подписок
+          schema:
+            $ref: '#/definitions/http_server.SumResponse'
+        "400":
+          description: Неверный формат параметров
+          schema:
+            $ref: '#/definitions/http_server.ResponseString'
+        "500":
+          description: Внутренняя ошибка сервера
+          schema:
+            $ref: '#/definitions/http_server.ResponseString'
+      summary: Получить сумму подписок
+      tags:
+      - subscriptions
+  /update/:
+    patch:
+      consumes:
+      - application/json
+      description: Обновляет информацию о существующей подписке
+      parameters:
+      - description: Обновленные данные подписки
+        in: body
+        name: subscription
+        required: true
+        schema:
+          $ref: '#/definitions/models.Subscription'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Подписка успешно обновлена
+          schema:
+            $ref: '#/definitions/http_server.ResponseString'
+        "400":
+          description: Ошибка валидации данных
+          schema:
+            $ref: '#/definitions/http_server.ResponseString'
+        "404":
+          description: Подписка не найдена
+          schema:
+            $ref: '#/definitions/http_server.ResponseString'
+        "500":
+          description: Внутренняя ошибка сервера
+          schema:
+            $ref: '#/definitions/http_server.ResponseString'
+      summary: Обновить подписку
+      tags:
+      - subscriptions
+swagger: "2.0"
