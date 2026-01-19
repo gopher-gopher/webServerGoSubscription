@@ -5,7 +5,7 @@ import (
 	"database/sql"
 	"fmt"
 	"time"
-	"webServerGo/internal/models"
+	"webServerGoSubscription/internal/models"
 
 	"github.com/google/uuid"
 )

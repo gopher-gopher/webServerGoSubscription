@@ -5,7 +5,7 @@ import (
 	"database/sql"
 	"testing"
 	"time"
-	"webServerGo/internal/models"
+	"webServerGoSubscription/internal/models"
 
 	"github.com/DATA-DOG/go-sqlmock"
 	"github.com/google/uuid"
@@ -15,11 +15,11 @@ import (
 
 func TestAdd(t *testing.T) {
 	tests := []struct {
-		name        string
+		name         string
 		subscription *models.Subscription
-		setupMock   func(mock sqlmock.Sqlmock)
-		wantErr     bool
-		expectedID  int64
+		setupMock    func(mock sqlmock.Sqlmock)
+		wantErr      bool
+		expectedID   int64
 	}{
 		{
 			name: "successful add",
@@ -193,10 +193,10 @@ func TestGetByID(t *testing.T) {
 
 func TestUpdate(t *testing.T) {
 	tests := []struct {
-		name        string
+		name         string
 		subscription *models.Subscription
-		setupMock   func(mock sqlmock.Sqlmock)
-		wantErr     bool
+		setupMock    func(mock sqlmock.Sqlmock)
+		wantErr      bool
 	}{
 		{
 			name: "successful update",

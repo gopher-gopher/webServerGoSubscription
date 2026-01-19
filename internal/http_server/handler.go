@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"strconv"
-	"webServerGo/internal/models"
+	"webServerGoSubscription/internal/models"
 
 	"github.com/google/uuid"
 	"github.com/sirupsen/logrus"

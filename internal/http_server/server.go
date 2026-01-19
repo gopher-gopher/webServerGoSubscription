@@ -6,12 +6,12 @@ import (
 	"fmt"
 	"log"
 	"net/http"
-	"webServerGo/internal/database/postgresql"
-	"webServerGo/internal/logger"
-	"webServerGo/internal/repository"
+	"webServerGoSubscription/internal/database/postgresql"
+	"webServerGoSubscription/internal/logger"
+	"webServerGoSubscription/internal/repository"
 
 	"time"
-	"webServerGo/internal/config"
+	"webServerGoSubscription/internal/config"
 
 	"github.com/sirupsen/logrus"
 	"github.com/swaggo/http-swagger"

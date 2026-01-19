@@ -36,17 +36,17 @@ REST API сервер на Go для управления подписками �
 
 ### Запуск с Docker Compose
 
-1. Создайте файл `.env` в корне проекта:
+1. Создайте файл (или переименуйте .env-example) `.env` в корне проекта:
 ```env
 # Порт HTTP сервера
 PORT=8080
 
 # Настройки PostgreSQL
-POSTGRES_HOST=localhost
-POSTGRES_PORT=5432
-POSTGRES_USER=postgres
-POSTGRES_PASSWORD=postgres
-POSTGRES_DB=subscriptions
+DB_HOST=localhost
+DB_PORT=5432
+DB_USERNAME=postgres
+DB_PASSWORD=postgres
+DB_DATABASE=subscriptions
 ```
 
 2. Запустите контейнеры:
@@ -55,17 +55,6 @@ docker-compose up -d, либо make-run
 ```
 
 3. Сервер будет доступен по адресу `http://localhost:8080`
-
-### Переменные окружения
-
-| Переменная | Описание | Значение по умолчанию |
-|------------|----------|----------------------|
-| `PORT` | Порт HTTP сервера | `8080` |
-| `POSTGRES_HOST` | Хост PostgreSQL | `localhost` |
-| `POSTGRES_PORT` | Порт PostgreSQL | `5432` |
-| `POSTGRES_USER` | Пользователь PostgreSQL | `postgres` |
-| `POSTGRES_PASSWORD` | Пароль PostgreSQL | `postgres` |
-| `POSTGRES_DB` | Имя базы данных | `subscriptions` |
 
 ## API Документация
 

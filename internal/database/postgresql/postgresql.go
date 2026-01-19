@@ -6,7 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"log"
-	"webServerGo/internal/config"
+	"webServerGoSubscription/internal/config"
 
 	_ "github.com/lib/pq"
 	"github.com/sirupsen/logrus"

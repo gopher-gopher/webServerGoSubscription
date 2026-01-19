@@ -8,8 +8,8 @@ import (
 	"os/signal"
 	"sync"
 	"syscall"
-	"webServerGo/internal/config"
-	"webServerGo/internal/http_server"
+	"webServerGoSubscription/internal/config"
+	"webServerGoSubscription/internal/http_server"
 )
 
 func Run() {

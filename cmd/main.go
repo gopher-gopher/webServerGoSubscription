@@ -1,8 +1,8 @@
 package main
 
 import (
-	_ "webServerGo/docs"
-	"webServerGo/internal/app"
+	_ "webServerGoSubscription/docs"
+	"webServerGoSubscription/internal/app"
 )
 
 func main() {

@@ -3,7 +3,7 @@ package http_server
 import (
 	"encoding/json"
 	"net/http"
-	"webServerGo/internal/models"
+	"webServerGoSubscription/internal/models"
 )
 
 type Response struct {
